@@ -9,7 +9,7 @@ const tabClass = ({ isActive }) => `tab gap-2 whitespace-nowrap ${isActive ? "ta
 
 function OrderDetailsPage() {
 
-    const { id, order, items, paid, isLoading, error } = useOrderDetailPage();
+    const { id, order, items, paid, isLoading, error } = useOrderDetailsPage();
 
     if (isLoading) {
         return <OrderDetailSkeleton />;
