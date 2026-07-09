@@ -11,14 +11,25 @@
   },
   "dependencies": {
     "@clerk/react": "^6.7.0",
+    "@sentry/react": "^10.62.0",
+    "@stream-io/video-react-sdk": "^1.39.1",
+    "@tailwindcss/vite": "^4.3.1",
+    "@tanstack/react-query": "^5.101.1",
+    "lucide-react": "^1.21.0",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "react-dom": "^19.2.6",
+    "react-router": "^8.0.1",
+    "stream-chat": "^9.41.0",
+    "stream-chat-react": "^13.14.3",
+    "tailwindcss": "^4.3.1",
+    "zustand": "^5.0.14"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
+    "daisyui": "^5.5.23",
     "eslint": "^10.3.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
