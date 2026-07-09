@@ -2,7 +2,7 @@ import { useOrderDetailsPage } from "../hooks/useOrderDetailsPage.js";
 import { Link, NavLink, Outlet } from "react-router"
 import { OrderDetailSkeleton } from "../components/LoadingSkeletons"
 import { PageError } from "../components/PageError"
-import { ArrowBigLeftIcon, HeadphonesIcon, LayoutListIcon, LockIcon, MessageCircleIcon } from "lucide-react";
+import { ArrowLeftIcon, HeadphonesIcon, LayoutListIcon, LockIcon, MessageCircleIcon } from "lucide-react";
 import { formatOrderWhen, formatPrice } from "../utils/format.js";
 
 const tabClass = ({ isActive }) => `tab gap-2 whitespace-nowrap ${isActive ? "tab-active" : ""}`;
