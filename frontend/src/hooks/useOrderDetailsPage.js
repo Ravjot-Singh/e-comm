@@ -3,9 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@clerk/react";
 import { apiFetch } from "../lib/api.js";
 
-
-
-function useOrderDetailsPage() {
+export function useOrderDetailsPage() {
 
     const { id } = useParams();
     const { getToken } = useAuth();
@@ -28,5 +26,3 @@ function useOrderDetailsPage() {
         error,
     };
 }
-
-export default useOrderDetailsPage
