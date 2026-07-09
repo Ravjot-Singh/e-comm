@@ -18,6 +18,7 @@ export async function clerkWebhookHandler(req: Request, res: Response) {
 
   
     const payload = req.body instanceof Buffer ? req.body.toString("utf8") : String(req.body);
+    
 
     const request = new Request("http://internal/webhooks/clerk", {
       method: "POST",
@@ -64,6 +65,6 @@ export async function clerkWebhookHandler(req: Request, res: Response) {
   } catch (err) {
 
     console.error("Clerk webhook error", err);
-    res.status(400).json({ error: "Invalid webhook" });
+    res.status(400).json({ error: err });
   }
 }

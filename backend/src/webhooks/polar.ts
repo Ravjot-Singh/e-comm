@@ -190,6 +190,6 @@ export async function polarWebhookHandler(req: Request, res: Response) {
         res.json({ ok: true });
     } catch (err) {
         console.error("Polar webhook error", err);
-        res.status(400).json({ error: "Invalid webhook" });
+        res.status(400).json({ error: err });
     }
 }
