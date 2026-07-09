@@ -4,10 +4,11 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "dev": "tsx watch --import ./src/instrument.ts src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js",
-    "db:push": "drizzle-kit push"
+    "start": "node --import ./src/instrument.ts dist/index.js",
+    "db:push": "drizzle-kit push",
+    "db:seed": "tsx scripts/seed.ts"
   },
   "keywords": [],
   "author": "",
@@ -20,6 +21,7 @@
     "@sentry/node": "^10.48.0",
     "@sentry/profiling-node": "^10.48.0",
     "cors": "^2.8.5",
+    "cron": "^4.4.0",
     "dotenv": "^16.4.7",
     "drizzle-orm": "^0.39.3",
     "express": "^5.2.1",
