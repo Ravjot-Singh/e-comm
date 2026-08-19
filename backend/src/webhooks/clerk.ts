@@ -65,6 +65,6 @@ export async function clerkWebhookHandler(req: Request, res: Response) {
   } catch (err) {
 
     console.error("Clerk webhook error", err);
-    res.status(400).json({ error: err });
+    res.status(400).json({ error: "Unable to process Clerk webhook" });
   }
 }

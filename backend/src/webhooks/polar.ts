@@ -198,7 +198,7 @@ export async function polarWebhookHandler(req: Request, res: Response) {
         console.error(err);
 
         return res.status(500).json({
-            error: err instanceof Error ? err.message : "Internal server error",
+            error: "Unable to process payment webhook",
         });
     }
 }
