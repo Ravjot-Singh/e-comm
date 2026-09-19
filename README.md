@@ -4,6 +4,8 @@
 
 Built with a Node.js/TypeScript/Express backend, a React/Vite frontend, PostgreSQL via Drizzle ORM, Clerk authentication, Polar payments, and Stream Chat/Video — all served from a single container.
 
+Deployed at :- https://e-comm-p75n.onrender.com
+
 ---
 
 ## Table of Contents
