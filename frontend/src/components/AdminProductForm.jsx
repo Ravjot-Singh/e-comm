@@ -101,54 +101,61 @@ export function AdminProductForm({ initial, saving, error, getToken, onCancel, o
 
     }
 
+    const labelCls = "mb-1.5 block text-xs font-semibold text-base-content/70";
+
     return (
-        <form className="mt-4 flex flex-col gap-3" onSubmit={handleSubmit}>
-            <label className="form-control w-full">
-                <span className="label-text">Slug</span>
-                <input
-                    className="input input-bordered w-full"
-                    value={slug}
-                    onChange={(e) => setSlug(e.target.value)}
-                    required
-                    disabled={Boolean(initial)}
-                />
-            </label>
+        <form className="mt-5 flex flex-col gap-5" onSubmit={handleSubmit}>
+            <fieldset className="grid gap-4 sm:grid-cols-2">
+                <legend className="mono-label mb-3 text-base-content/45">Basics</legend>
 
-            <label className="form-control w-full">
-                <span className="label-text">Name</span>
-                <input
-                    className="input input-bordered w-full"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                />
-            </label>
-
-            <label className="form-control w-full">
-                <span className="label-text">Category</span>
-                <input
-                    className="input input-bordered w-full"
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
-                    placeholder="e.g. Audio, Workspace"
-                    required
-                />
-            </label>
-
-            <label className="form-control w-full">
-                <span className="label-text">Description</span>
-                <textarea
-                    className="textarea textarea-bordered h-24 w-full"
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                />
-            </label>
-
-            <div className="grid grid-cols-2 gap-2">
-                <label className="form-control">
-                    <span className="label-text">Price (USD)</span>
+                <label className="block">
+                    <span className={labelCls}>Name</span>
                     <input
-                        className="input input-bordered"
+                        className="input w-full"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        required
+                    />
+                </label>
+
+                <label className="block">
+                    <span className={labelCls}>Slug</span>
+                    <input
+                        className="input w-full font-mono text-sm"
+                        value={slug}
+                        onChange={(e) => setSlug(e.target.value)}
+                        required
+                        disabled={Boolean(initial)}
+                    />
+                </label>
+
+                <label className="block sm:col-span-2">
+                    <span className={labelCls}>Category</span>
+                    <input
+                        className="input w-full"
+                        value={category}
+                        onChange={(e) => setCategory(e.target.value)}
+                        placeholder="e.g. Audio, Workspace"
+                        required
+                    />
+                </label>
+
+                <label className="block sm:col-span-2">
+                    <span className={labelCls}>Description</span>
+                    <textarea
+                        className="textarea h-24 w-full"
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                    />
+                </label>
+            </fieldset>
+
+            <fieldset className="grid grid-cols-2 gap-4">
+                <legend className="mono-label mb-3 text-base-content/45">Pricing</legend>
+                <label className="block">
+                    <span className={labelCls}>Price (USD)</span>
+                    <input
+                        className="input w-full font-mono"
                         type="number"
                         step="0.01"
                         min="0.01"
@@ -158,80 +165,90 @@ export function AdminProductForm({ initial, saving, error, getToken, onCancel, o
                     />
                 </label>
 
-                <label className="form-control">
-                    <span className="label-text">Currency</span>
+                <label className="block">
+                    <span className={labelCls}>Currency</span>
                     <input
-                        className="input input-bordered"
+                        className="input w-full font-mono uppercase"
                         value={currency}
                         onChange={(e) => setCurrency(e.target.value)}
                         required
                     />
                 </label>
-            </div>
+            </fieldset>
 
-            <div className="form-control w-full">
-                <span className="label-text">Image</span>
-                <label className="mb-2 flex cursor-pointer flex-wrap items-center gap-2">
-                    <span className="btn btn-secondary btn-sm shrink-0">
-                        {uploadingImage ? (
-                            <span className="loading loading-spinner loading-xs" />
+            <fieldset>
+                <legend className="mono-label mb-3 text-base-content/45">Image</legend>
+
+                <div className="flex gap-4">
+                    <div className="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-base-300 bg-base-200">
+                        {imageUrl ? (
+                            <img
+                                src={imageKitOptimizedUrl(imageUrl, IK_PRESETS.formPreview)}
+                                alt=""
+                                className="h-full w-full object-contain"
+                                decoding="async"
+                            />
                         ) : (
-                            "Upload to ImageKit"
+                            <span className="text-[10px] uppercase tracking-wider text-base-content/35">No image</span>
                         )}
-                    </span>
-
-                    <span className="text-xs text-base-content/60">PNG, JPG, WebP, GIF · max 10MB</span>
-
-                    <input
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp,image/gif"
-                        className="hidden"
-                        disabled={uploadingImage || saving}
-                        onChange={handleImageUpload}
-                    />
-                </label>
-
-                <label className="label py-0">
-                    <span className="label-text-alt text-base-content/60">Image URL (any HTTPS URL)</span>
-                </label>
-
-                <input
-                    className="input input-bordered w-full"
-                    type="url"
-                    value={imageUrl}
-                    onChange={(e) => {
-                        const v = e.target.value;
-                        if (v !== imageUrl) setImageKitFileId("");
-                        setImageUrl(v);
-                    }}
-                    placeholder="https://..."
-                />
-
-                {uploadError ? (
-                    <span className="mt-1 text-xs text-error" role="alert">
-                        {uploadError}
-                    </span>
-                ) : null}
-                {imageUrl ? (
-                    <div className="mt-2 overflow-hidden rounded-lg border border-base-300 bg-base-200 p-2">
-                        <img
-                            src={imageKitOptimizedUrl(imageUrl, IK_PRESETS.formPreview)}
-                            alt=""
-                            className="mx-auto max-h-32 w-auto object-contain"
-                            decoding="async"
-                        />
                     </div>
-                ) : null}
-            </div>
 
-            <label className="label cursor-pointer justify-start gap-3">
+                    <div className="min-w-0 flex-1 space-y-2">
+                        <label className="flex cursor-pointer flex-wrap items-center gap-2 rounded-field border border-dashed border-base-300 px-3 py-2.5 transition-colors hover:border-primary/50 hover:bg-primary/5">
+                            <span className="btn btn-secondary btn-sm shrink-0">
+                                {uploadingImage ? (
+                                    <span className="loading loading-spinner loading-xs" />
+                                ) : (
+                                    "Upload to ImageKit"
+                                )}
+                            </span>
+
+                            <span className="text-xs text-base-content/55">PNG, JPG, WebP, GIF · max 10MB</span>
+
+                            <input
+                                type="file"
+                                accept="image/png,image/jpeg,image/webp,image/gif"
+                                className="hidden"
+                                disabled={uploadingImage || saving}
+                                onChange={handleImageUpload}
+                            />
+                        </label>
+
+                        <label className="block">
+                            <span className="mb-1 block text-xs text-base-content/55">Image URL (any HTTPS URL)</span>
+                            <input
+                                className="input input-sm w-full"
+                                type="url"
+                                value={imageUrl}
+                                onChange={(e) => {
+                                    const v = e.target.value;
+                                    if (v !== imageUrl) setImageKitFileId("");
+                                    setImageUrl(v);
+                                }}
+                                placeholder="https://..."
+                            />
+                        </label>
+
+                        {uploadError ? (
+                            <span className="block text-xs text-error" role="alert">
+                                {uploadError}
+                            </span>
+                        ) : null}
+                    </div>
+                </div>
+            </fieldset>
+
+            <label className="flex cursor-pointer items-center justify-between gap-3 rounded-field border border-base-300 px-4 py-3">
+                <span>
+                    <span className="block text-sm font-semibold text-base-content">Active in store</span>
+                    <span className="block text-xs text-base-content/55">Visible to customers in the catalog</span>
+                </span>
                 <input
                     type="checkbox"
                     className="toggle toggle-primary"
                     checked={active}
                     onChange={(e) => setActive(e.target.checked)}
                 />
-                <span className="label-text">Active in store</span>
             </label>
 
             {error ? (
@@ -240,11 +257,11 @@ export function AdminProductForm({ initial, saving, error, getToken, onCancel, o
                 </div>
             ) : null}
 
-            <div className="modal-action">
+            <div className="modal-action mt-1 border-t border-base-300 pt-4">
                 <button type="button" className="btn btn-ghost" onClick={onCancel}>
                     Cancel
                 </button>
-                <button type="submit" className="btn btn-primary" disabled={saving || uploadingImage}>
+                <button type="submit" className="btn btn-primary min-w-24" disabled={saving || uploadingImage}>
                     {saving ? <span className="loading loading-spinner loading-sm" /> : "Save"}
                 </button>
             </div>
