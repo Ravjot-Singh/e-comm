@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 export function formatPrice(cents, currency) {
   return new Intl.NumberFormat(undefined, {
     style: "currency",
