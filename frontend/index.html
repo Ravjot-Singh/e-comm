@@ -4,7 +4,27 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
+    <meta name="color-scheme" content="light dark" />
+    <title>COMMN Supply</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash of the wrong theme.
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "light") document.documentElement.setAttribute("data-theme", "commn-light");
+          else if (t === "dark") document.documentElement.setAttribute("data-theme", "commn-dark");
+        } catch (e) {}
+        // Expose the scrollbar width so full-bleed sections (100vw) can line up with the content.
+        function sbw() {
+          var w = window.innerWidth - document.documentElement.clientWidth;
+          document.documentElement.style.setProperty("--sbw", w + "px");
+        }
+        sbw();
+        window.addEventListener("resize", sbw);
+        // Fires when a scrollbar appears/disappears as content loads.
+        if (window.ResizeObserver) new ResizeObserver(sbw).observe(document.documentElement);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
