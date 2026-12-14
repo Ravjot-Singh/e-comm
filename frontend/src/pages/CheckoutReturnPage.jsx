@@ -21,16 +21,14 @@ function CheckoutReturnPage() {
 
 
     return (
-        <div className="mx-auto max-w-lg text-center">
-            <div className="avatar placeholder mx-auto mb-4">
-                <div className="w-16 rounded-full bg-success/20 text-success flex items-center justify-center">
-                    <CheckCircle2Icon className="size-10" aria-hidden />
-                </div>
+        <div className="mx-auto max-w-lg rounded-box border border-base-300 bg-base-100 px-6 py-12 text-center sm:px-10">
+            <div className="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-primary/15 text-primary ring-8 ring-primary/5">
+                <CheckCircle2Icon className="size-9 animate-pop" aria-hidden />
             </div>
 
-            <h1 className="text-2xl font-bold text-base-content">Thanks for your order</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-base-content sm:text-3xl">Thanks for your order</h1>
 
-            <p className="mt-4 text-base-content/70">
+            <p className="mt-4 leading-relaxed text-base-content/70">
                 Your order is created after payment is confirmed. Open it from your orders list for{" "}
                 <strong className="text-base-content">support chat</strong> (it appears there as{" "}
                 <strong className="text-base-content">paid</strong>). We&apos;ll send video invites in that
@@ -38,7 +36,7 @@ function CheckoutReturnPage() {
             </p>
 
             {checkoutId ? (
-                <p className="mt-2 font-mono text-xs text-base-content/50">Checkout: {checkoutId}</p>
+                <p className="mt-4 inline-block rounded-field bg-base-200 px-3 py-1.5 font-mono text-xs text-base-content/55">Checkout: {checkoutId}</p>
             ) : null}
 
             <Link to="/orders" className="btn btn-primary mt-8 gap-2">

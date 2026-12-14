@@ -27,7 +27,7 @@ function OrderVideoPage() {
 
     if (!paid) {
         return (
-            <div role="alert" className="alert alert-info">
+            <div role="alert" className="alert border-info/30 bg-info/10 text-base-content">
                 <span>This order must be paid before you can join video support.</span>
             </div>
         );
@@ -47,20 +47,18 @@ function OrderVideoPage() {
 
  return (
     <div className="space-y-4 text-left">
-      <Link to={`/orders/${id}/chat`} className="btn btn-ghost btn-sm gap-2 text-base-content/80">
-        <ArrowLeftIcon className="size-4" aria-hidden />
+      <Link to={`/orders/${id}/chat`} className="group inline-flex items-center gap-2 text-sm font-medium text-base-content/60 transition-colors hover:text-primary">
+        <ArrowLeftIcon className="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden />
         Back to support chat
       </Link>
 
-      <div className="card border border-base-300 bg-base-100 shadow-sm">
+      <div className="card border border-base-300 bg-base-100">
         <div className="card-body flex-row items-start gap-4">
-          <div className="avatar placeholder">
-            <div className="w-12 rounded-box bg-secondary/20 text-secondary flex items-center justify-center">
-              <VideoIcon className="size-6" aria-hidden />
-            </div>
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-box bg-primary/15 text-primary">
+            <VideoIcon className="size-6" aria-hidden />
           </div>
           <div>
-            <h1 className="card-title text-lg">Video call</h1>
+            <h1 className="text-lg font-semibold text-base-content">Video call</h1>
             <p className="text-sm text-base-content/70">
               Same room as the invite link in chat. Allow camera and microphone when your browser
               asks.
@@ -77,7 +75,7 @@ function OrderVideoPage() {
                 <div className="relative min-h-105 flex-1 bg-neutral text-neutral-content">
                   <SpeakerLayout />
                 </div>
-                <div className="shrink-0 border-t border-base-300 bg-base-200/90 px-2 py-3 [&_.str-video__call-controls]:flex-wrap [&_.str-video__call-controls]:justify-center">
+                <div className="shrink-0 border-t border-base-300 bg-base-200 px-2 py-3 [&_.str-video__call-controls]:flex-wrap [&_.str-video__call-controls]:justify-center">
                   <CallControls onLeave={() => navigate(`/orders/${id}/chat`)} />
                 </div>
               </div>

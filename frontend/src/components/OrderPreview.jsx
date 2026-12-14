@@ -13,7 +13,7 @@ export function OrderPreview({ items, size = "md" }) {
   if (!items?.length) {
     return (
       <div
-        className={`flex shrink-0 items-center justify-center rounded-2xl border border-dashed border-base-300 bg-base-200/60 ${box}`}
+        className={`flex shrink-0 items-center justify-center rounded-lg border border-dashed border-base-300 bg-base-200/60 ${box}`}
       >
         <PackageIcon
           className={size === "lg" ? "size-12 text-base-content/25" : "size-8 text-base-content/25"}
@@ -27,7 +27,7 @@ export function OrderPreview({ items, size = "md" }) {
     const p = items[0];
     return (
       <div
-        className={`relative shrink-0 overflow-hidden rounded-2xl border border-base-300 bg-base-200 shadow-md ring-1 ring-base-300/40 ${box}`}
+        className={`relative shrink-0 overflow-hidden rounded-lg border border-base-300 bg-base-200 ${box}`}
       >
         {p.imageUrl ? (
           <img
@@ -57,7 +57,7 @@ export function OrderPreview({ items, size = "md" }) {
 
   return (
     <div
-      className={`grid shrink-0 grid-cols-2 grid-rows-2 gap-0.5 overflow-hidden rounded-2xl border border-base-300 bg-base-200/90 p-0.5 shadow-md ring-1 ring-base-300/40 ${box}`}
+      className={`grid shrink-0 grid-cols-2 grid-rows-2 gap-0.5 overflow-hidden rounded-lg border border-base-300 bg-base-200/90 p-0.5 ${box}`}
     >
       {show.map((p, i) => (
         <div

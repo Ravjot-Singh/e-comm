@@ -1,6 +1,6 @@
 export function ProductPageSkeleton() {
   return (
-    <div className="grid gap-10 md:grid-cols-2">
+    <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
       <div className="skeleton aspect-square w-full rounded-box" />
       <div className="space-y-4">
         <div className="skeleton h-8 w-3/4" />
@@ -14,10 +14,10 @@ export function ProductPageSkeleton() {
 export function CartSkeleton({ lines = 3 }) {
   const n = Math.min(Math.max(lines, 1), 8);
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
+    <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
       <ul className="space-y-4">
         {Array.from({ length: n }).map((_, i) => (
-          <li key={i} className="card card-side border border-base-300 bg-base-100 shadow-sm">
+          <li key={i} className="card card-side border border-base-300 bg-base-100">
             <div className="p-4">
               <div className="skeleton h-24 w-24 rounded-box" />
             </div>
@@ -35,7 +35,7 @@ export function CartSkeleton({ lines = 3 }) {
           </li>
         ))}
       </ul>
-      <aside className="card border border-base-300 bg-base-100 p-6 shadow-md">
+      <aside className="card border border-base-300 bg-base-200/60 p-6">
         <div className="flex justify-between gap-4">
           <div className="skeleton h-4 w-20" />
           <div className="skeleton h-4 w-24" />
@@ -51,9 +51,9 @@ export function OrdersListSkeleton() {
   return (
     <div className="space-y-4">
       {[1, 2, 3, 4].map((i) => (
-        <div key={i} className="card border border-base-300 bg-base-100 shadow-sm">
+        <div key={i} className="card border border-base-300 bg-base-100">
           <div className="card-body flex-row flex-wrap items-center gap-4 py-5 sm:gap-5">
-            <div className="skeleton size-22 shrink-0 rounded-2xl" />
+            <div className="skeleton size-22 shrink-0 rounded-box" />
             <div className="min-w-0 flex-1 space-y-3">
               <div className="skeleton h-5 w-40" />
               <div className="skeleton h-4 w-56 max-w-full" />
@@ -106,7 +106,7 @@ export function OrderDetailSkeleton() {
   return (
     <div className="space-y-8 text-left">
       <div className="skeleton h-9 w-40" />
-      <div className="overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-lg">
+      <div className="overflow-hidden rounded-box border border-base-300 bg-base-100">
         <div className="bg-base-200/50 px-5 py-6 sm:px-8 sm:py-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="space-y-3">
@@ -127,7 +127,7 @@ export function OrderDetailSkeleton() {
         </div>
       </div>
       <div className="skeleton h-10 w-full max-w-md rounded-lg" />
-      <div className="skeleton h-64 w-full rounded-2xl" />
+      <div className="skeleton h-64 w-full rounded-box" />
     </div>
   );
 }
@@ -144,7 +144,7 @@ export function OrderVideoSkeleton() {
 export function OrderChatPanelSkeleton() {
   return (
     <div className="space-y-4">
-      <div className="card border border-base-300 bg-base-100 shadow-sm">
+      <div className="card border border-base-300 bg-base-100">
         <div className="card-body flex-row flex-wrap items-start gap-4">
           <div className="skeleton h-12 w-12 shrink-0 rounded-box" />
           <div className="min-w-0 flex-1 space-y-2">

@@ -5,13 +5,15 @@ import { OrderChatPanelSkeleton } from "../components/LoadingSkeletons.jsx";
 import {
     Chat, Channel, ChannelHeader, MessageList, MessageInput, Thread, Window} from "stream-chat-react";
 import "stream-chat-react/dist/css/v2/index.css";
+import { useTheme } from "../hooks/useTheme.js";
 
 function OrderChatPage() {
 
     const { paid, client, error, channel, canInvite, inviteMutation } = useOrderChatPage();
+    const { resolvedTheme } = useTheme();
 
     if (!paid) {
-        return <p className="text-base-content/60">Complete payment to open support chat.</p>;
+        return <p className="rounded-box border border-dashed border-base-300 p-6 text-center text-base-content/60">Complete payment to open support chat.</p>;
     }
     if (error) {
         return <PageError message={error} />;
@@ -22,17 +24,15 @@ function OrderChatPage() {
 
     return (
         <div className="space-y-4 text-left">
-            <div className="card border border-base-300 bg-base-100 shadow-sm">
+            <div className="card border border-base-300 bg-base-100">
                 <div className="card-body flex-row flex-wrap items-start gap-4">
-                    <div className="avatar placeholder">
-                        <div className="w-12 rounded-box bg-primary/20 text-primary flex items-center justify-center">
-                            <HeadphonesIcon className="size-6" aria-hidden />
-                        </div>
+                    <div className="flex size-12 shrink-0 items-center justify-center rounded-box bg-primary/15 text-primary">
+                        <HeadphonesIcon className="size-6" aria-hidden />
                     </div>
 
                     <div className="flex-1">
-                        <h3 className="card-title text-base">Message support</h3>
-                        <p className="text-sm text-base-content/70">
+                        <h3 className="text-base font-semibold text-base-content">Message support</h3>
+                        <p className="mt-0.5 text-sm text-base-content/65">
                             Ask about this order, shipping, or returns. Support can send a video call link here
                             when needed; both sides use the same Join button.
                         </p>
@@ -66,8 +66,8 @@ function OrderChatPage() {
                 </div>
             </div>
 
-            <div className="stream-panel h-140 overflow-hidden rounded-box border border-neutral-700 bg-neutral-950 [&_.str-chat\_\_main-panel]:min-h-0">
-                <Chat client={client} theme="messaging str-chat__theme-dark">
+            <div className="stream-panel h-140 overflow-hidden rounded-box border border-base-300 bg-base-100 [&_.str-chat\_\_main-panel]:min-h-0">
+                <Chat client={client} theme={`messaging str-chat__theme-${resolvedTheme === "dark" ? "dark" : "light"}`}>
                     <Channel channel={channel}>
                         <Window>
                             <ChannelHeader />

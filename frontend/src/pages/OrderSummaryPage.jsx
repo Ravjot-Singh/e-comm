@@ -8,9 +8,9 @@ function OrderSummaryPage() {
     const { order, items, paid } = useOutletContext();
 
     return (
-        <div className="overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-md">
-            <div className="border-b border-base-300 bg-base-200/40 px-5 py-4 sm:px-6">
-                <h2 className="flex items-center gap-2 text-lg font-bold text-base-content">
+        <div className="overflow-hidden rounded-box border border-base-300 bg-base-100">
+            <div className="border-b border-base-300 bg-base-200/50 px-5 py-4 sm:px-6">
+                <h2 className="flex items-center gap-2 text-base font-semibold text-base-content">
                     <ListOrderedIcon className="size-5 text-primary" aria-hidden />
                     Line items
                 </h2>
@@ -26,7 +26,7 @@ function OrderSummaryPage() {
                             <div className="flex flex-1 gap-4">
                                 <Link
                                     to={`/product/${row.product.slug}`}
-                                    className="group/img relative shrink-0 overflow-hidden rounded-xl border border-base-300 bg-base-200 shadow-sm ring-1 ring-base-300/30 transition hover:ring-primary/40"
+                                    className="group/img relative shrink-0 overflow-hidden rounded-lg border border-base-300 bg-base-200 transition hover:border-primary/50"
                                 >
                                     <div className="h-24 w-24 sm:h-28 sm:w-28">
                                         {row.product.imageUrl ? (
@@ -48,7 +48,7 @@ function OrderSummaryPage() {
                                 <div className="min-w-0 flex-1">
                                     <Link
                                         to={`/product/${row.product.slug}`}
-                                        className="link link-hover text-lg font-semibold leading-snug text-base-content"
+                                        className="text-base font-semibold leading-snug text-base-content transition-colors hover:text-primary"
                                     >
                                         {row.product.name}
                                     </Link>
@@ -58,16 +58,16 @@ function OrderSummaryPage() {
                                     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-base-content/65">
                                         <span>Qty {row.quantity}</span>
                                         <span className="text-base-content/40">·</span>
-                                        <span>{formatPrice(row.unitPriceCents, row.product.currency)} each</span>
+                                        <span className="font-mono">{formatPrice(row.unitPriceCents, row.product.currency)} each</span>
                                     </div>
                                 </div>
                             </div>
 
                             <div className="flex shrink-0 flex-col border-t border-base-300 pt-3 sm:border-t-0 sm:pt-0 sm:text-right">
-                                <span className="text-xs font-medium uppercase tracking-wide text-base-content/45">
+                                <span className="mono-label text-base-content/45">
                                     Subtotal
                                 </span>
-                                <span className="text-xl font-bold tabular-nums text-base-content">
+                                <span className="font-mono text-lg font-bold tabular-nums text-base-content">
                                     {formatPrice(row.unitPriceCents * row.quantity, row.product.currency)}
                                 </span>
                             </div>
@@ -78,7 +78,7 @@ function OrderSummaryPage() {
 
             <div className="flex items-center justify-between gap-4 border-t border-base-300 bg-base-200/50 px-5 py-5 sm:px-6">
                 <span className="text-lg font-semibold text-base-content">Total</span>
-                <span className="text-2xl font-bold tabular-nums text-primary">
+                <span className="font-mono text-2xl font-bold tabular-nums text-primary">
                     {formatPrice(order.totalCents, "usd")}
                 </span>
             </div>
