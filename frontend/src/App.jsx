@@ -1,12 +1,12 @@
-import { Show, SignInButton, SignUpButton, useAuth, UserButton } from '@clerk/react'
+import { useAuth } from '@clerk/react'
 import PageLoader from './components/PageLoader';
 import Layout from './components/Layout.jsx';
-import HomePage from './pages/HomePage.jsx';
 
-import { Outlet } from "react-router";
+import { Outlet, useLocation } from "react-router";
 
 function App() {
   const { isLoaded } = useAuth();
+  const { pathname } = useLocation();
 
   if (!isLoaded) {
     return <PageLoader />;
@@ -14,7 +14,11 @@ function App() {
 
   return (
     <Layout>
-      <Outlet />
+      {/* Keyed on the path so each page fades in on navigation.
+          The order "chat" tab shares its parent's key so switching tabs doesn't remount the order page. */}
+      <div key={pathname.replace(/\/chat\/?$/, "")} className="animate-route">
+        <Outlet />
+      </div>
     </Layout>
   );
 }

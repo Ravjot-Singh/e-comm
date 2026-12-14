@@ -1,7 +1,7 @@
 import { Show, SignInButton, useAuth, UserButton } from "@clerk/react";
 import { useQuery } from "@tanstack/react-query";
 import { apiFetch } from '../lib/api';
-import { Link } from 'react-router';
+import { Link, NavLink } from 'react-router';
 import {
   LogInIcon,
   PackageIcon,
@@ -11,6 +11,12 @@ import {
   StoreIcon,
 } from "lucide-react";
 import { useCart } from "../store/cart.js";
+import { ThemeMenu } from "./ThemeMenu.jsx";
+
+const navLinkClass = ({ isActive }) =>
+  `btn btn-ghost btn-sm md:btn-md relative gap-2 font-medium after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary after:transition-transform after:duration-300 ${
+    isActive ? "text-base-content after:scale-x-100" : "text-base-content/70 after:scale-x-0"
+  }`;
 
 function Navbar() {
 
@@ -28,70 +34,80 @@ function Navbar() {
 
 
   return (
-    <header className="sticky top-0 z-50 border-b border-base-300 bg-base-100/95 shadow-sm backdrop-blur-md">
-      <div className="navbar mx-auto min-h-14 max-w-7xl px-4 py-2.5 md:px-6 md:py-3">
+    <header className="sticky top-0 z-50 border-b border-base-300/80 bg-base-100/80 backdrop-blur-lg backdrop-saturate-150">
+      <div className="navbar mx-auto min-h-16 max-w-7xl gap-2 px-4 md:px-6">
         <div className="flex-1">
           <Link
             to="/"
-            className="btn btn-ghost gap-2 px-2 font-mono text-lg font-semibold uppercase tracking-wide md:text-xl"
+            className="group flex items-center gap-2.5 rounded-field px-1 py-1"
+            aria-label="COMMN home"
           >
-            <span className="flex size-10 items-center justify-center rounded-lg bg-primary/15 p-1 text-primary">
-              <StoreIcon className="size-8" aria-hidden />
+            <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-content shadow-sm transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+              <StoreIcon className="size-5" aria-hidden />
             </span>
-            <span className="leading-none">CommN</span>
+            <span className="font-mono text-lg font-bold leading-none tracking-[0.18em] text-base-content">
+              COMMN
+            </span>
           </Link>
         </div>
 
-        <nav className="flex items-center gap-1 md:gap-1.5">
-          <Link to="/" className="btn btn-ghost gap-2 font-medium">
-            <ShoppingBagIcon className="size-6 opacity-90" aria-hidden />
+        <nav className="flex items-center gap-0.5 md:gap-1">
+          <NavLink to="/" end className={navLinkClass}>
+            <ShoppingBagIcon className="size-5" aria-hidden />
             <span className="hidden sm:inline">Shop</span>
-          </Link>
+          </NavLink>
 
           <Show when={"signed-in"}>
-            <Link to="/orders" className="btn btn-ghost gap-2 font-medium">
-              <PackageIcon className="size-6 opacity-90" aria-hidden />
+            <NavLink to="/orders" className={navLinkClass}>
+              <PackageIcon className="size-5" aria-hidden />
               <span className="hidden sm:inline">Orders</span>
-            </Link>
+            </NavLink>
 
             {role === "admin" ? (
-              <Link to="/admin" className="btn btn-ghost gap-2 font-medium text-secondary">
-                <SettingsIcon className="size-6" aria-hidden />
+              <NavLink to="/admin" className={navLinkClass}>
+                <SettingsIcon className="size-5 text-secondary" aria-hidden />
                 <span className="hidden sm:inline">Admin</span>
-              </Link>
+              </NavLink>
             ) : null}
           </Show>
 
-          <Link
+          <NavLink
             to="/cart"
-            className="btn btn-ghost gap-2 font-medium indicator"
+            className={navLinkClass}
             aria-label={cartCount > 0 ? `Cart, ${cartCount} items` : "Cart"}
           >
-            {cartCount > 0 ? (
-              <span className="indicator-item badge badge-sm badge-primary min-w-2 px-1.5 font-sans text-xs tabular-nums">
-                {cartCount > 99 ? "99+" : cartCount}
-              </span>
-            ) : null}
-            <ShoppingCartIcon className="size-6 opacity-90" aria-hidden />
+            <span className="relative">
+              <ShoppingCartIcon className="size-5" aria-hidden />
+              {cartCount > 0 ? (
+                <span
+                  key={cartCount}
+                  className="animate-bump absolute -right-2.5 -top-2.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-primary px-1 font-mono text-[10px] font-bold leading-none text-primary-content ring-2 ring-base-100"
+                >
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              ) : null}
+            </span>
             <span className="hidden sm:inline">Cart</span>
-          </Link>
+          </NavLink>
+
+          <ThemeMenu />
 
           <Show when={"signed-out"}>
             <SignInButton mode="modal">
-              <button type="button" className="btn btn-primary btn-sm gap-1.5 px-3 shadow-md">
-                <LogInIcon className="size-4 drop-shadow-sm" aria-hidden />
-                Sign in
+              <button type="button" className="btn btn-primary btn-sm ml-1 gap-1.5 px-3">
+                <LogInIcon className="size-4" aria-hidden />
+                <span className="hidden sm:inline">Sign in</span>
               </button>
             </SignInButton>
           </Show>
 
           <Show when={"signed-in"}>
-            <div className="flex items-center gap-2 border-l border-base-300 pl-3">
+            <div className="ml-1 flex items-center gap-2 border-l border-base-300 pl-3">
               <UserButton
-                appearance={{ elements: { avatarBox: "h-10 w-10 ring-2 ring-base-300" } }}
+                appearance={{ elements: { avatarBox: "h-9 w-9 ring-2 ring-base-300" } }}
               />
               {role === "support" || role === "admin" ? (
-                <span className="badge badge-primary badge-sm hidden capitalize md:inline-flex">
+                <span className="badge badge-sm hidden border-primary/30 bg-primary/10 font-mono text-[10px] uppercase tracking-wider text-primary md:inline-flex">
                   {role}
                 </span>
               ) : null}
